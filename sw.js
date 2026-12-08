@@ -1,4 +1,4 @@
-const BUILD_ID = 'v53-confirmed-course-rates-20261204';
+const BUILD_ID = 'v54-ymca-jan-feb-20261208';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
