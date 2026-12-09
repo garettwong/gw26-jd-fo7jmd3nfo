@@ -346,13 +346,15 @@
     "course_name": "赤柱監獄課程（名稱待確認）",
     "provider": "基督教勵行會",
     "full_course_start": "2027-01-20",
-    "full_course_end": "2027-02-11",
+    "full_course_end": "2027-02-13",
     "full_lesson_entries": 13,
     "official_course_hours": 39,
     "official_source": "Garett:13AM/PMsessions,3hours each; tentative reservation, exacttimespending. User explicitly confirmed all13sessions2026-12-03; exacttimes/ratesremainpending.",
     "course_code_pending": true,
     "assignment_status": "confirmed",
-    "assignment_confirmation_date": "2026-12-03"
+    "assignment_confirmation_date": "2026-12-03",
+    "reschedule_confirmed_on": "2026-12-09",
+    "reschedule_source": "Direct user instruction: change Jan23 prison teaching to Feb13, both AM and PM. Attached revision paper offers Feb13 or Feb20; user expressly selects Feb13."
   },
   {
     "group": "g45",

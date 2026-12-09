@@ -9,9 +9,9 @@
   "class_spans": 34,
   "first_lesson_markers": 32,
   "first_personal_lesson_markers": 33,
-  "comparison_baseline": "versions/2026-12-04-V53",
-  "comparison_label": "V54",
-  "changed_in_version": 9,
+  "comparison_baseline": "versions/2026-12-08-V54",
+  "comparison_label": "V55",
+  "changed_in_version": 2,
   "counts": {
     "confirmed": 420,
     "unconfirmed": 32,
@@ -131,5 +131,16 @@
     "last": "2027-02-23",
     "status": "unconfirmed",
     "exact_times": "pending"
+  },
+  "stanley_reschedule": {
+    "from": "2027-01-23",
+    "to": "2027-02-13",
+    "slots": [
+      "AM",
+      "PM"
+    ],
+    "sessions": 2,
+    "hours": 6,
+    "confirmed_on": "2026-12-09"
   }
 }

@@ -5224,7 +5224,7 @@
     "confirmed_salary_id": "STANLEY-20270120"
   },
   {
-    "date": "2027-01-23",
+    "date": "2027-02-13",
     "status": "confirmed",
     "teacher": "Garett",
     "layer": "mine",
@@ -5249,10 +5249,13 @@
     "assignment_confirmation_date": "2026-12-04",
     "confirmation_source": "Direct user confirmation 2026-12-04: SEN, prison and AI Agent courses all confirmed.",
     "salary_calculation": "confirmed_course_rate",
-    "confirmed_salary_id": "STANLEY-20270120"
+    "confirmed_salary_id": "STANLEY-20270120",
+    "rescheduled_from": "2027-01-23",
+    "reschedule_confirmed_on": "2026-12-09",
+    "reschedule_source": "Direct user instruction: change Jan23 prison teaching to Feb13, both AM and PM. Attached revision paper offers Feb13 or Feb20; user expressly selects Feb13."
   },
   {
-    "date": "2027-01-23",
+    "date": "2027-02-13",
     "status": "confirmed",
     "teacher": "Garett",
     "layer": "mine",
@@ -5277,7 +5280,10 @@
     "assignment_confirmation_date": "2026-12-04",
     "confirmation_source": "Direct user confirmation 2026-12-04: SEN, prison and AI Agent courses all confirmed.",
     "salary_calculation": "confirmed_course_rate",
-    "confirmed_salary_id": "STANLEY-20270120"
+    "confirmed_salary_id": "STANLEY-20270120",
+    "rescheduled_from": "2027-01-23",
+    "reschedule_confirmed_on": "2026-12-09",
+    "reschedule_source": "Direct user instruction: change Jan23 prison teaching to Feb13, both AM and PM. Attached revision paper offers Feb13 or Feb20; user expressly selects Feb13."
   },
   {
     "date": "2027-01-26",
