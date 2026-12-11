@@ -367,9 +367,14 @@
     "full_course_end": "2027-02-23",
     "full_lesson_entries": 9,
     "status": "unconfirmed",
-    "garett_assignment": "provisional",
+    "garett_assignment": "not_assigned",
     "salary_excluded": true,
     "invoice_eligible": false,
-    "source": "User confirmed nineAMPMslots2026-12-08; school assignment/exactclocks/classsuffix/officialhours pending."
+    "source": "User confirmed nineAMPMslots2026-12-08; school assignment/exactclocks/classsuffix/officialhours pending.",
+    "assignment_status": "reassigned_away_from_garett",
+    "cancelled_for_garett": true,
+    "cancellation_confirmed_on": "2026-12-11",
+    "cancellation_source": "2026-12-11: Garett explicitly cancelled all9lessons/27hours of this January-February2027 YMCA cohort after Calvin confirmed another tutor would take the class. Garett is not assigned; retain class dates as other-tutor context. Not a cancellation of the whole class. Exact clock times and replacement tutor name remain unknown.",
+    "user_confirmed_course_hours": 27
   }
 ]

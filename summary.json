@@ -8,18 +8,18 @@
   "context_events": 324,
   "class_spans": 34,
   "first_lesson_markers": 32,
-  "first_personal_lesson_markers": 33,
-  "comparison_baseline": "versions/2026-12-08-V54",
-  "comparison_label": "V55",
-  "changed_in_version": 2,
+  "first_personal_lesson_markers": 32,
+  "comparison_baseline": "versions/2026-12-09-V55",
+  "comparison_label": "V56",
+  "changed_in_version": 9,
   "counts": {
     "confirmed": 420,
     "unconfirmed": 32,
     "note": 7
   },
   "layers": {
-    "mine": 258,
-    "class": 198,
+    "mine": 249,
+    "class": 207,
     "other": 3
   },
   "categories": {
@@ -129,7 +129,7 @@
     "days": 7,
     "first": "2027-01-27",
     "last": "2027-02-23",
-    "status": "unconfirmed",
+    "status": "other_tutor_Garett_not_assigned",
     "exact_times": "pending"
   },
   "stanley_reschedule": {
@@ -142,5 +142,12 @@
     "sessions": 2,
     "hours": 6,
     "confirmed_on": "2026-12-09"
+  },
+  "ymca_assignment_cancellation": {
+    "group": "g45",
+    "personal_sessions_removed": 9,
+    "personal_hours_released": 27,
+    "confirmed_on": "2026-12-11",
+    "class_context_preserved": true
   }
 }
