@@ -25,8 +25,6 @@ window.mountCashflow=function(data){
  const estimated=all.filter(r=>r.provisional),estimatedTotal=sum(estimated);
  const paid=all.filter(r=>r.received),waiting=all.filter(r=>!r.received&&r.submission_state==='submitted'),future=all.filter(r=>!r.received&&r.submission_state!=='submitted');
  const receipts=data.cashflow?.unallocated||[],offset=sum(receipts);
- const ready=future.filter(r=>r.forecast_stage==='awaiting_submission'&&r.invoice_prepared_on);
- const readyTotal=sum(ready),submittedNet=sum(waiting)-offset;
  const matchPending=r=>receipts.some(t=>t.candidates.includes(r.group));
  const pendingText=receipts.map(t=>esc(t.date)+'　'+cash(t.amount)+' 已收到，待核對發票').join('<br>');
  const main=document.querySelector('main'),archive=document.createElement('details');archive.id='salaryArchive';archive.innerHTML='<summary>薪酬計算規則</summary>';
@@ -59,7 +57,7 @@ window.mountCashflow=function(data){
 
  #cashflow [hidden]{display:none!important}#cfSubmittedOpen{border:1px solid transparent;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none}#cfSubmittedOpen:hover{border-color:#ba8522;background:#ffedc5}#cfSubmittedOpen:focus-visible,#cfSubmittedBack:focus-visible{outline:3px solid #0f7074;outline-offset:3px}#cfSubmittedOpen .cf-view-link{display:block;margin-top:10px;color:#76510b;font-size:14px;font-weight:700}#cfSubmittedBack{position:sticky;top:12px;z-index:1;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;margin:0 0 18px;border:1px solid #afc5c6;border-radius:7px;background:#f1f6f6;color:#193337;font:inherit;font-weight:700;cursor:pointer}#cfSubmittedView{scroll-margin-top:16px}#cfSubmittedView h2{margin-bottom:8px}
  `;document.head.append(style);
- section.innerHTML=`<div class="cf-panel" id="cfOverview"><h2>收款紀錄總覽</h2>${readyTotal?'<p id="cfCalvin"><strong>Calvin 已完班尚待收款合共 '+cash(submittedNet+readyTotal)+'</strong><br>已交單餘額 '+cash(submittedNet)+' ＋ 已完班待交單 '+cash(readyTotal)+'（'+ready.map(r=>esc(r.label)).join('、')+'）。</p>':''}<p class="cf-muted">紀錄更新：${esc(data.records_as_of.slice(0,10))} · ${estimated.length?'包括已確認工作及指定的待確認收入估算':'只計已確認工作'}</p>${offset?'<p class="cf-muted">'+pendingText+'<br>以下收款總額已包括上述款項，待收餘額亦已扣除相同金額。</p>':''}<div class="cf-totals"><div class="cf-total"><span>已實際收到</span><strong id="cfReceived">${cash(sum(paid)+offset)}</strong><small>所有已確認收款，包括 Calvin、SEN 及 DGS</small></div><button type="button" class="cf-total waiting" id="cfSubmittedOpen" aria-controls="cfSubmittedView" aria-expanded="false"><span>已交 Calvin，尚未收到</span><strong id="cfWaiting">${cash(sum(waiting)-offset)}</strong><small>${waiting.length} 張已提交發票${offset?"，合共 "+cash(sum(waiting))+"，已扣除待核對款項 "+cash(offset):""}</small><span class="cf-view-link">查看已提交發票 →</span></button><div class="cf-total"><span>未完班或未交單</span><strong id="cfFutureIncome">${cash(sum(future))}</strong><small id="cfFutureBreakdown">${estimated.length?'已確認 '+cash(sum(future)-estimatedTotal)+' ＋ 待確認估算 '+cash(estimatedTotal):readyTotal?'當中已完班待交單 '+cash(readyTotal)+'，其餘 '+cash(sum(future)-readyTotal):'尚未成為已提交的待收款發票'}</small></div></div><p class="cf-muted">${estimated.length?'工作及指定估算總額':'已登記工作總額'} ${cash(sum(all))} ＝ 已收款 ${cash(sum(paid)+offset)} ＋ 已交單待收款 ${cash(sum(waiting)-offset)} ＋ 未完班／未交單 ${cash(sum(future))}。<br>這是工作收入紀錄，不是銀行現有結餘。</p></div><div class="cf-panel"><div class="cf-ledger-head"><h3>課程及收款進度</h3><select id="cfFilter" aria-label="收款記錄篩選"><option value="all">全部紀錄</option><option value="waiting">已交 Calvin，尚未收到</option><option value="paid">已收到</option><option value="future">未完班／未交單</option></select></div><div id="cfLedgerSummary" class="cf-muted"></div><div id="cfItems" class="cf-items"></div><p class="cf-muted">交單日期按實際提交紀錄填寫；預計日期只是估計。未有紀錄的日期會明示，不會用發票日期或預計日期代替。</p></div>`;
+ section.innerHTML=`<div class="cf-panel" id="cfOverview"><h2>收款紀錄總覽</h2><p class="cf-muted">紀錄更新：${esc(data.records_as_of.slice(0,10))} · ${estimated.length?'包括已確認工作及指定的待確認收入估算':'只計已確認工作'}</p>${offset?'<p class="cf-muted">'+pendingText+'<br>以下收款總額已包括上述款項，待收餘額亦已扣除相同金額。</p>':''}<div class="cf-totals"><div class="cf-total"><span>已實際收到</span><strong id="cfReceived">${cash(sum(paid)+offset)}</strong><small>所有已確認收款，包括 Calvin、SEN 及 DGS</small></div><button type="button" class="cf-total waiting" id="cfSubmittedOpen" aria-controls="cfSubmittedView" aria-expanded="false"><span>已交 Calvin，尚未收到</span><strong id="cfWaiting">${cash(sum(waiting)-offset)}</strong><small>${waiting.length} 張已提交發票${offset?"，合共 "+cash(sum(waiting))+"，已扣除待核對款項 "+cash(offset):""}</small><span class="cf-view-link">查看已提交發票 →</span></button><div class="cf-total"><span>未完班／未交單的預計收入</span><strong id="cfFutureIncome">${cash(sum(future))}</strong><small id="cfFutureBreakdown">${estimated.length?'已確認 '+cash(sum(future)-estimatedTotal)+' ＋ 待確認估算 '+cash(estimatedTotal):'尚未成為已提交的待收款發票'}</small></div></div><p class="cf-muted">${estimated.length?'工作及指定估算總額':'已登記工作總額'} ${cash(sum(all))} ＝ 已收款 ${cash(sum(paid)+offset)} ＋ 已交單待收款 ${cash(sum(waiting)-offset)} ＋ 未完班／未交單 ${cash(sum(future))}。<br>這是工作收入紀錄，不是銀行現有結餘。</p></div><div class="cf-panel"><div class="cf-ledger-head"><h3>課程及收款進度</h3><select id="cfFilter" aria-label="收款記錄篩選"><option value="all">全部紀錄</option><option value="waiting">已交 Calvin，尚未收到</option><option value="paid">已收到</option><option value="future">未完班／未交單</option></select></div><div id="cfLedgerSummary" class="cf-muted"></div><div id="cfItems" class="cf-items"></div><p class="cf-muted">交單日期按實際提交紀錄填寫；預計日期只是估計。未有紀錄的日期會明示，不會用發票日期或預計日期代替。</p></div>`;
  function card(r){
   if(r.provisional){
    return '<article class="cf-item cf-provisional" data-group="'+esc(r.group)+'"><header><b>'+esc(r.label)+'</b><strong class="cf-amount">'+cash(r.amount)+'</strong></header><span class="cf-badge">已計入預計收入 · 任教及時薪待確認</span><p>個別估算 '+cash(r.gross_amount)+' − 撞堂扣除 '+cash(r.overlap_deduction)+' ＝ '+cash(r.amount)+'</p><p class="cf-muted">'+esc(r.basis)+'</p><p class="cf-muted">尚未交單或收款；不代表已確認收入。</p></article>';
@@ -76,7 +74,7 @@ window.mountCashflow=function(data){
   const sent=r.submitted_on?r.submitted_on+(r.submitted_at?' '+r.submitted_at.slice(11,16):''):r.received?'交單日期未記錄':submitted?'已交單；日期未記錄':prepared?'尚未確認提交':r.kind==='ERB'?'尚未提交':'提交日期未記錄';
   let expected=r.expected_payment_date||'未有足夠資料估計',estimate='';
   if(r.expected_payment_date)estimate=submitted?'按交單日加 21 日估計':r.kind==='ERB'?(r.received?'當時按完班即交單估計':'假設完班即交單，再加 21 日'): '按月結週期估計';
-  const actual=matchPending(r)?'涉及未配對收款，這張發票是否已付仍待核實':r.received?(r.received_on||'已收到；日期未記錄'):'尚未收到';
+  const actual=matchPending(r)?'已收到款項，所屬發票待核對':r.received?(r.received_on||'已收到；日期未記錄'):'尚未收到';
   const row=(a,b,n='')=>'<tr><th scope="row">'+esc(a)+'</th><td>'+esc(b)+(n?'<small>'+esc(n)+'</small>':'')+'</td></tr>';
   const timing=calvinPaymentTiming(r);
   const badge=matchPending(r)?'已交單，待核對':r.received?'已收到':submitted?'已交單，等收款':prepared?'發票已備妥，待提交 Calvin':'未完班／未交單';
@@ -298,17 +296,15 @@ function salary(){
  const source=report.confirmed.expected_payments,all=[...source.rows,...source.undated];
  for(const r of report.future_income_estimates||[])if(!all.some(x=>x.group===r.id||x.course_instance===r.id))all.push({...r,group:r.id,provisional:true});
  const stage=r=>r.received?'paid':r.submission_state==='submitted'?'waiting':'future';
- const labels={paid:'Received',waiting:'Submitted',future:'Unsubmitted',all:'All records'};
+ const labels={paid:'Received',waiting:'Submitted',future:'Upcoming',all:'All records'};
  const grouped=Object.fromEntries(Object.keys(labels).map(k=>[k,all.filter(r=>stage(r)===k||k==='all')]));
  const rows=report.confirmed.months;
  let screen='overview',filter='all',query='',extra=null,inclusive=false,masked=false;
  const chartRows=()=>inclusive?report.confirmed_and_unconfirmed:report.confirmed;
  const waiting=grouped.waiting,paid=grouped.paid,future=grouped.future;
- const prepared=future.filter(r=>r.forecast_stage==='awaiting_submission'&&r.invoice_prepared_on);
- const preparedTotal=sum(prepared);
  const date=s=>s&&/^\d{4}-\d\d-\d\d$/.test(s)?fmt(s,{month:'short',day:'numeric',year:'numeric'}):safe(s||'—');
  const label=r=>safe(r.label.replace(/ · [A-Z]{3} 20\d\d( REEXAM)?$/,''));
- const tag=r=>'<span class="badge '+stage(r)+'">'+(extra?.candidates.includes(r.group)?'Check match':prepared.includes(r)?'Ready to send':r.provisional?'Estimate':labels[stage(r)])+'</span>';
+ const tag=r=>'<span class="badge '+stage(r)+'">'+(extra?.candidates.includes(r.group)?'Check match':r.provisional?'Estimate':labels[stage(r)])+'</span>';
  const pendingReceipts=report.cashflow?.unallocated||[];
  if(pendingReceipts.length)extra={items:pendingReceipts,amount:sum(pendingReceipts),candidates:[...new Set(pendingReceipts.flatMap(r=>r.candidates))]};
  const receiptsList=()=>extra.items||[extra];
@@ -316,10 +312,10 @@ function salary(){
  function receipt(){
   if(!extra)return;
   const breakdown=receiptsList().map(t=>line(date(t.date),cash(t.amount))+'<small>'+waiting.filter(r=>t.candidates.includes(r.group)).map(label).join(' / ')+'</small>').join('<hr>');
-  show('Receipts awaiting a match',breakdown+'<hr>'+line('Invoice face value',cash(sum(waiting)))+line('Payments received','− '+cash(extra.amount))+line('Submitted balance',cash(sum(waiting)-extra.amount))+(preparedTotal?line('Ready to send',cash(preparedTotal))+line('Completed work unpaid',cash(sum(waiting)-extra.amount+preparedTotal)):'')+(report.cashflow?.calvin_total_received!=null?line('Received from Calvin',cash(report.cashflow.calvin_total_received)):'')+'<p>每筆收款只計一次。請按付款紀錄核對以下發票。</p>'+waiting.filter(r=>extra.candidates.includes(r.group)).map(r=>paymentRow(r,true)).join(''),'Pending allocation')
+  show('Receipts awaiting a match',breakdown+'<hr>'+line('Already matched',cash(sum(paid)))+line('Total cash received',cash(sum(paid)+extra.amount))+line('Submitted invoices',cash(sum(waiting)))+line('Net outstanding',cash(sum(waiting)-extra.amount))+'<p>每筆收款只計一次。請按付款紀錄核對以下發票。</p>'+waiting.filter(r=>extra.candidates.includes(r.group)).map(r=>paymentRow(r,true)).join(''),'Pending allocation')
  }
  function paymentRow(r,short=false){
-  const dt=extra?.candidates.includes(r.group)?'Payment match pending':prepared.includes(r)?'Invoice ready · Not submitted':r.received?(r.received_date_precision==='approximate'?'Around ':'')+date(r.received_on):r.expected_payment_date?'Est. '+date(r.expected_payment_date):'Date pending';
+  const dt=extra?.candidates.includes(r.group)?'Pending allocation':r.kind==='Private'&&r.submitted_on&&!r.received?'Submitted '+date(r.submitted_on):r.received?(r.received_date_precision==='approximate'?'Around ':'')+date(r.received_on):r.expected_payment_date?'Est. '+date(r.expected_payment_date):'Date pending';
   return btn('payment='+all.indexOf(r),'<span class="payIcon '+stage(r)+'">'+ic(stage(r)==='paid'?'check':stage(r)==='waiting'?'receipt':'clock',18)+'</span><span class="rowbody"><b>'+label(r)+'</b><small>'+dt+'</small></span>'+(!short?tag(r):'')+'<strong>'+cash(r.amount)+'</strong>'+ic('forward',16),'payRow row')
  }
  function details(r){
@@ -332,8 +328,8 @@ function salary(){
    (r.invoice_submit_from?line('Eligible from',date(r.invoice_submit_from)):'')+
    (r.invoice_prepared_on?line('Prepared',date(r.invoice_prepared_on)):'')+
    (r.invoice_issued_on||r.invoice_date?line('Invoice date',date(r.invoice_issued_on||r.invoice_date)):'')+
-   (r.kind==='ERB'||r.kind==='Private'?line('Submitted',r.submitted_on?date(r.submitted_on):r.received||r.submission_state==='unknown'?'Not recorded':r.submission_state==='submitted'?'Date unrecorded':'Not submitted'):'')+
-   line('Estimated payment',date(r.expected_payment_date))+line('Received',r.received?(r.received_date_precision==='approximate'?'Around ':'')+(r.received_on?date(r.received_on):'Date unknown'):pending?'Invoice match pending':'No receipt recorded')+
+   ((r.kind==='ERB'||r.kind==='Private'&&r.submitted_on)?line('Submitted',r.submitted_on?date(r.submitted_on):r.received||r.submission_state==='unknown'?'Not recorded':r.submission_state==='submitted'?'Date unrecorded':'Not submitted'):'')+
+   line('Estimated payment',date(r.expected_payment_date))+line('Received',r.received?(r.received_date_precision==='approximate'?'Around ':'')+(r.received_on?date(r.received_on):'Date unknown'):r.kind==='Private'&&r.submitted_on?'Not received':'Unmatched')+
    (timing?line('交單至收款',safe(timing.text)):'')+
    (r.additional_work?.length?line('Teaching · '+safe(r.teaching_hours)+' h',cash(r.teaching_amount))+r.additional_work.map(x=>line(safe(x.description)+' · '+safe(x.date),safe(x.hours)+'h × '+cash(x.rate)+' = '+cash(x.amount))).join(''):'')+
    '<p class="muted">'+[r.invoice_status,r.basis,r.reason].filter(Boolean).map(safe).join('<br>')+'</p>',safe(r.kind)+' · Payment detail')
@@ -352,15 +348,14 @@ function salary(){
   const bucket=(t,k,v)=>btn('filter='+k,'<i class="dot '+k+'"></i><span>'+t+'</span><b>'+cash(v)+'</b>'+ic('forward',15),'bucket');
   return '<div class="moneyGrid"><section class="sky earnings">'+art+'<div class="skycopy"><small>'+ic('lock',14)+' CONFIRMED EARNINGS</small><h2>'+cash(report.confirmed.grand_total)+'</h2><span>'+safe(report.period)+'</span></div>'+btn('screen=months','Monthly breakdown '+ic('arrow',16),'glass')+'</section>'+
   '<section class="panel cash"><div class="sectionHead"><h3>Payment progress</h3>'+btn('rules',ic('info',17),'icon','Calculation rules')+'</div><div class="meter">'+[['paid',amt],['waiting',owed],['future',sum(future)]].map(([k,v])=>'<i class="'+k+'" style="width:'+v/total*100+'%"></i>').join('')+'</div>'+
-  bucket('Cash received','paid',amt)+bucket('Submitted · unpaid','waiting',owed)+bucket('Unsubmitted / future','future',sum(future))+'</section></div>'+
-  (preparedTotal?btn('payment='+all.indexOf(prepared[0]),ic('receipt',18)+'<span><b>Calvin · Completed work unpaid '+cash(owed+preparedTotal)+'</b><br>'+cash(owed)+' submitted balance + '+cash(preparedTotal)+' ready to send ('+prepared.map(label).join(', ')+')</span>','notice'):'')+
-  (extra?btn('receipt',ic('info',18)+'<span><b>'+noticeText()+'</b><br>Already deducted from submitted invoices · Match pending</span>'+ic('forward',16),'notice'):'')+
-  '<div class="moneyGrid lower"><section class="panel graph"><div class="sectionHead"><h3>Monthly earnings</h3>'+btn('screen=months','Details '+ic('arrow',16),'textbtn')+'</div><small>By teaching month · HKD</small>'+chart()+'</section><section class="panel submitted"><div class="sectionHead"><h3>Submitted · '+cash(owed)+' unpaid</h3>'+btn('filter=waiting','View all '+ic('arrow',16),'textbtn')+'</div><small>'+waiting.length+' invoices · '+cash(sum(waiting))+(extra?' − '+cash(add)+' received = '+cash(owed)+' left':'')+'</small>'+waiting.map(r=>paymentRow(r,true)).join('')+'</section></div>'
+  bucket('Cash received','paid',amt)+bucket('Net outstanding','waiting',owed)+bucket('Upcoming · 未交單','future',sum(future))+'</section></div>'+
+  (extra?btn('receipt',ic('info',18)+'<span><b>'+noticeText()+'</b><br>Included in cash received · Invoice match pending</span>'+ic('forward',16),'notice'):'')+
+  '<div class="moneyGrid lower"><section class="panel graph"><div class="sectionHead"><h3>Monthly earnings</h3>'+btn('screen=months','Details '+ic('arrow',16),'textbtn')+'</div><small>By teaching month · HKD</small>'+chart()+'</section><section class="panel submitted"><div class="sectionHead"><h3>Submitted invoices</h3>'+btn('filter=waiting','View all '+ic('arrow',16),'textbtn')+'</div><small>'+waiting.length+' invoices · '+cash(owed)+(extra?' net outstanding':'')+'</small>'+waiting.map(r=>paymentRow(r,true)).join('')+'</section></div>'
  }
  function results(){
   const list=grouped[filter].filter(r=>[r.label,r.kind,r.course_name,r.amount,r.provider,r.received_on,r.submitted_on,r.expected_payment_date].join(' ').toLowerCase().includes(query.toLowerCase()));
-  return '<div class="sectionHead"><h3>'+(!query&&extra&&filter==='waiting'?'Submitted balance':!query&&extra&&filter==='paid'?'Cash received':labels[filter])+' · '+list.length+'</h3><b>'+cash(sum(list)+(!query&&extra?(filter==='paid'?extra.amount:filter==='waiting'?-extra.amount:0):0))+'</b></div>'+
-   (extra&&filter!=='future'?btn('receipt',ic('info',18)+'<span>'+noticeText()+'<br>Awaiting a match · Submitted balance '+cash(sum(waiting)-extra.amount)+'</span>'+ic('forward',16),'notice'):'')+(list.map(r=>paymentRow(r)).join('')||empty('No matching records.'))
+  return '<div class="sectionHead"><h3>'+(!query&&extra&&filter==='waiting'?'Net outstanding':!query&&extra&&filter==='paid'?'Cash received':labels[filter])+' · '+list.length+'</h3><b>'+cash(sum(list)+(!query&&extra?(filter==='paid'?extra.amount:filter==='waiting'?-extra.amount:0):0))+'</b></div>'+
+   (extra&&filter!=='future'?btn('receipt',ic('info',18)+'<span>'+noticeText()+'<br>Awaiting a match · Net outstanding '+cash(sum(waiting)-extra.amount)+'</span>'+ic('forward',16),'notice'):'')+(list.map(r=>paymentRow(r)).join('')||empty('No matching records.'))
  }
  function ledger(){
   return '<section class="panel book"><div class="searchbar">'+segments('filter',Object.entries(labels),filter)+'<input type="search" id="query" aria-label="Search payments" placeholder="Find a payment" value="'+safe(query)+'"></div><div id="results">'+results()+'</div></section>'
