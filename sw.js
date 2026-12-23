@@ -1,4 +1,4 @@
-const BUILD_ID = 'v57-methodist-wanchai-jan2027-20261223';
+const BUILD_ID = 'v58-hk280hg-ss-feb2027-20261224';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

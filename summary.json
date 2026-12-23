@@ -4,21 +4,21 @@
   "override_revision": "V20af",
   "override_confirmation": "Recovered the 2026-08-31 HK239HG CW10 Lesson 3 note from Garett's preserved Chrome timetable and restored it to the central service. No lesson date, time, teacher, ownership, room, duration, or salary row changed.",
   "events": 135,
-  "display_events": 465,
-  "context_events": 330,
-  "class_spans": 35,
-  "first_lesson_markers": 33,
-  "first_personal_lesson_markers": 33,
-  "comparison_baseline": "versions/2026-12-11-V56",
-  "comparison_label": "V57",
-  "changed_in_version": 6,
+  "display_events": 470,
+  "context_events": 335,
+  "class_spans": 36,
+  "first_lesson_markers": 34,
+  "first_personal_lesson_markers": 34,
+  "comparison_baseline": "versions/2026-12-23-V57",
+  "comparison_label": "V58",
+  "changed_in_version": 5,
   "counts": {
     "confirmed": 420,
-    "unconfirmed": 38,
+    "unconfirmed": 43,
     "note": 7
   },
   "layers": {
-    "mine": 255,
+    "mine": 260,
     "class": 207,
     "other": 3
   },
@@ -32,7 +32,7 @@
     "循道": 65,
     "DGS Blender": 1,
     "YMCA / ERB": 18,
-    "ERB": 12,
+    "ERB": 17,
     "Private course": 4
   },
   "months": [
@@ -161,5 +161,20 @@
     "status": "unconfirmed",
     "course_code": "pending",
     "room": "pending"
+  },
+  "hk280hg_ss_feb2027_revision": {
+    "group": "g47",
+    "sessions": 5,
+    "hours": 18,
+    "dates": [
+      "2027-02-24",
+      "2027-03-03",
+      "2027-03-10",
+      "2027-03-17",
+      "2027-03-24"
+    ],
+    "status": "unconfirmed",
+    "exam_time": "11:00-12:00",
+    "exam_date_pending": true
   }
 }

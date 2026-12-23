@@ -393,5 +393,20 @@
     "status": "unconfirmed",
     "assignment_status": "provisional",
     "source": "WhatsApp enquiry supplied 2026-12-23: 6 evening lessons 18:45-21:45; assignment, official course code, and room pending."
+  },
+  {
+    "group": "g47",
+    "label": "HK280HG · SS · FEB 2027",
+    "course_code": "HK280HG",
+    "course_name": "生成式人工智能商業應用證書（兼讀制）",
+    "provider": "基督教勵行會",
+    "full_course_start": "2027-02-24",
+    "full_course_end": "2027-03-24",
+    "full_course_end_time": "12:30",
+    "full_lesson_entries": 5,
+    "official_course_hours": 18,
+    "status": "unconfirmed",
+    "assignment_status": "provisional",
+    "source": "Christian Action proposed SS schedule and tutor replies. Separate from January."
   }
 ]
