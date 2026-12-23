@@ -320,11 +320,11 @@ function timetable(){
   const blocks=(p.teachingIntervals||'').split(',').filter(Boolean).map(x=>x.split('-').map(Number));
   const extra=+p.untimedHours*60||0,work=p.layer==='mine'&&!!(blocks.length||extra)&&p.status!=='note';
   const cancelled=/cancelled/i.test(s),label=p.groupLabel;
-  let short=({'g38':'MC244EG · 3','g41':'AI Agent','g44':'Stanley','g45':'YMCA · AI','g07':'城市一條龍','g18':'Public holiday','g34':'DGS Blender'})[g]||label.replace(/ · (JAN|JUL|SEP|NOV|FEB|DEC) 20\d\d/,'').replace(/ · /g,' ');
+  let short=({'g38':'MC244EG · 3','g41':'AI Agent','g44':'Stanley','g45':'YMCA · AI','g46':'循道灣仔 · AI','g07':'城市一條龍','g18':'Public holiday','g34':'DGS Blender'})[g]||label.replace(/ · (JAN|JUL|SEP|NOV|FEB|DEC) 20\d\d/,'').replace(/ · /g,' ');
   let clock=start!==null?time(start)+'–'+time(end):slot?slot+' · TBC':g==='g18'?'':'Time TBC';
   if(blocks.length>1&&blocks[1][0]>blocks[0][1])clock=blocks.map(([a,b])=>time(a)+'–'+time(b)).join(' / ');
   if(/暫留17:30/.test(s))clock+='*';
-  return {i,p,n,date:p.date,g,label,short,lesson,place,teacher,start,end,blocks,extra,work,cancelled,clock,slot,room:p.teachingRoom,title:text(n,'.erb-course,.ttl'),first:p.firstPersonalLesson==='1',other:p.layer==='class',color:({g41:0,g07:1,g29:2,g35:3,g38:4,g18:5,g42:3,g44:2,g43:1,g39:4,g40:0,g31:0,g45:5})[g]??(+g.slice(1)%6)};
+  return {i,p,n,date:p.date,g,label,short,lesson,place,teacher,start,end,blocks,extra,work,cancelled,clock,slot,room:p.teachingRoom,title:text(n,'.erb-course,.ttl'),first:p.firstPersonalLesson==='1',other:p.layer==='class',color:({g41:0,g07:1,g29:2,g35:3,g38:4,g18:5,g42:3,g44:2,g43:1,g39:4,g40:0,g31:0,g45:5,g46:4})[g]??(+g.slice(1)%6)};
  });
  const personal=$$('.month .grid .personal-dated-event',document).map((n,j)=>({i:records.length+j,n,g:'personal',date:n.closest('.cell').id.slice(2),label:text(n,'strong'),short:text(n,'strong'),clock:text(n,'b'),p:{text:text(n,'span'),status:'personal'},color:6,lesson:'',blocks:[],start:null}));
  const all=[...records,...personal].sort((a,b)=>a.date.localeCompare(b.date)||((a.start??(a.slot==='PM'?800:0))-(b.start??(b.slot==='PM'?800:0)))||a.i-b.i);
@@ -515,10 +515,10 @@ function timetable(){
 }
 
 const initial=readPref(storeKey);
-if((initial==='studio'||(local&&!initial))&&(!archive||ref==='2026-12-11-V56')) switchUI(true,false);
+if((initial==='studio'||(local&&!initial))&&(!archive||ref>='2026-12-11-V56')) switchUI(true,false);
 }
 
- if(document.querySelector('.month .grid .chip')&&(!location.pathname.includes('/versions/')||document.querySelector('.version-menu-item.current')?.dataset.versionId==='2026-12-11-V56')){
+ if(document.querySelector('.month .grid .chip')&&(!location.pathname.includes('/versions/')||(document.querySelector('.version-menu-item.current')?.dataset.versionId||'')>='2026-12-11-V56')){
   try{teachingDesk(null)}catch(error){console.error('Studio timetable unavailable',error)}
  }
 })();

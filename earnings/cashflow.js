@@ -397,7 +397,7 @@ function salary(){
 
 
 const initial=readPref(storeKey);
-if((initial==='studio'||(local&&!initial))&&(!archive||ref==='2026-12-11-V56')) switchUI(true,false);
+if((initial==='studio'||(local&&!initial))&&(!archive||ref>='2026-12-11-V56')) switchUI(true,false);
 }
 
 

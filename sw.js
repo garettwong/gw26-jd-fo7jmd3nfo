@@ -1,4 +1,4 @@
-const BUILD_ID = 'v56-ymca-reassigned-20261211';
+const BUILD_ID = 'v57-methodist-wanchai-jan2027-20261223';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

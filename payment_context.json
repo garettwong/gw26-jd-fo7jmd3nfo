@@ -376,5 +376,22 @@
     "cancellation_confirmed_on": "2026-12-11",
     "cancellation_source": "2026-12-11: Garett explicitly cancelled all9lessons/27hours of this January-February2027 YMCA cohort after Calvin confirmed another tutor would take the class. Garett is not assigned; retain class dates as other-tutor context. Not a cancellation of the whole class. Exact clock times and replacement tutor name remain unknown.",
     "user_confirmed_course_hours": 27
+  },
+  {
+    "group": "g46",
+    "label": "循道灣仔 · AI · JAN 2027",
+    "course_code": "",
+    "course_code_pending": true,
+    "official_code_pending": true,
+    "course_name": "人工智能知識及應用證書（兼讀制）",
+    "provider": "循道衞理中心",
+    "full_course_start": "2027-01-25",
+    "full_course_end": "2027-02-17",
+    "full_course_end_time": "21:45",
+    "full_lesson_entries": 6,
+    "official_course_hours": 18,
+    "status": "unconfirmed",
+    "assignment_status": "provisional",
+    "source": "WhatsApp enquiry supplied 2026-12-23: 6 evening lessons 18:45-21:45; assignment, official course code, and room pending."
   }
 ]

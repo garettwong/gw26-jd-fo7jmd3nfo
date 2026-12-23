@@ -4,21 +4,21 @@
   "override_revision": "V20af",
   "override_confirmation": "Recovered the 2026-08-31 HK239HG CW10 Lesson 3 note from Garett's preserved Chrome timetable and restored it to the central service. No lesson date, time, teacher, ownership, room, duration, or salary row changed.",
   "events": 135,
-  "display_events": 459,
-  "context_events": 324,
-  "class_spans": 34,
-  "first_lesson_markers": 32,
-  "first_personal_lesson_markers": 32,
-  "comparison_baseline": "versions/2026-12-09-V55",
-  "comparison_label": "V56",
-  "changed_in_version": 9,
+  "display_events": 465,
+  "context_events": 330,
+  "class_spans": 35,
+  "first_lesson_markers": 33,
+  "first_personal_lesson_markers": 33,
+  "comparison_baseline": "versions/2026-12-11-V56",
+  "comparison_label": "V57",
+  "changed_in_version": 6,
   "counts": {
     "confirmed": 420,
-    "unconfirmed": 32,
+    "unconfirmed": 38,
     "note": 7
   },
   "layers": {
-    "mine": 249,
+    "mine": 255,
     "class": 207,
     "other": 3
   },
@@ -29,7 +29,7 @@
     "Holiday": 6,
     "Mike Sir": 6,
     "DGS / UE": 2,
-    "循道": 59,
+    "循道": 65,
     "DGS Blender": 1,
     "YMCA / ERB": 18,
     "ERB": 12,
@@ -149,5 +149,17 @@
     "personal_hours_released": 27,
     "confirmed_on": "2026-12-11",
     "class_context_preserved": true
+  },
+  "methodist_wanchai_jan2027_revision": {
+    "group": "g46",
+    "identifier": "METHODIST-AI-20270125",
+    "sessions": 6,
+    "hours": 18,
+    "first": "2027-01-25",
+    "last": "2027-02-17",
+    "time": "18:45-21:45",
+    "status": "unconfirmed",
+    "course_code": "pending",
+    "room": "pending"
   }
 }
