@@ -1,4 +1,4 @@
-const BUILD_ID = 'v58-hk280hg-ss-feb2027-20261224';
+const BUILD_ID = 'v59-hk244hg-choi-wan-reexam-20261224';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

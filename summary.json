@@ -4,28 +4,28 @@
   "override_revision": "V20af",
   "override_confirmation": "Recovered the 2026-08-31 HK239HG CW10 Lesson 3 note from Garett's preserved Chrome timetable and restored it to the central service. No lesson date, time, teacher, ownership, room, duration, or salary row changed.",
   "events": 135,
-  "display_events": 470,
-  "context_events": 335,
-  "class_spans": 36,
+  "display_events": 471,
+  "context_events": 336,
+  "class_spans": 37,
   "first_lesson_markers": 34,
   "first_personal_lesson_markers": 34,
-  "comparison_baseline": "versions/2026-12-23-V57",
-  "comparison_label": "V58",
-  "changed_in_version": 5,
+  "comparison_baseline": "versions/2026-12-24-V58",
+  "comparison_label": "V59",
+  "changed_in_version": 1,
   "counts": {
     "confirmed": 420,
-    "unconfirmed": 43,
+    "unconfirmed": 44,
     "note": 7
   },
   "layers": {
-    "mine": 260,
+    "mine": 261,
     "class": 207,
     "other": 3
   },
   "categories": {
     "YMCA SEN": 39,
     "School": 1,
-    "勵行 / ERB": 311,
+    "勵行 / ERB": 312,
     "Holiday": 6,
     "Mike Sir": 6,
     "DGS / UE": 2,
@@ -92,7 +92,7 @@
     "class_code": "CW12",
     "hour_discrepancy_resolved": true
   },
-  "rendered_calendar_cards": 459,
+  "rendered_calendar_cards": 493,
   "qat7_display": {
     "days": 22,
     "morning_boxes": 22,
@@ -176,5 +176,14 @@
     "status": "unconfirmed",
     "exam_time": "11:00-12:00",
     "exam_date_pending": true
+  },
+  "hk244hg_reexam_jan2027": {
+    "group": "g48",
+    "date": "2027-01-08",
+    "start": "14:30",
+    "end": "17:30",
+    "duty": "invigilation",
+    "venue": "Choi Wan",
+    "status": "accepted_by_garett_pending_organiser"
   }
 }
