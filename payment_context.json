@@ -390,9 +390,10 @@
     "full_course_end_time": "21:45",
     "full_lesson_entries": 6,
     "official_course_hours": 18,
-    "status": "unconfirmed",
-    "assignment_status": "provisional",
-    "source": "WhatsApp enquiry supplied 2026-12-23: 6 evening lessons 18:45-21:45; assignment, official course code, and room pending."
+    "status": "confirmed",
+    "assignment_status": "confirmed",
+    "source": "Garett confirmed this 18-hour assignment on 2026-12-24. Official course code and room still pending.",
+    "assignment_confirmation_date": "2026-12-24"
   },
   {
     "group": "g47",
@@ -405,8 +406,9 @@
     "full_course_end_time": "12:30",
     "full_lesson_entries": 5,
     "official_course_hours": 18,
-    "status": "unconfirmed",
-    "assignment_status": "provisional",
-    "source": "Christian Action proposed SS schedule and tutor replies. Separate from January."
+    "status": "confirmed",
+    "assignment_status": "confirmed",
+    "source": "Garett confirmed this 18-hour assignment on 2026-12-24. February intake, distinct from January. Exam date pending.",
+    "assignment_confirmation_date": "2026-12-24"
   }
 ]

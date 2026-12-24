@@ -9,12 +9,12 @@
   "class_spans": 37,
   "first_lesson_markers": 34,
   "first_personal_lesson_markers": 34,
-  "comparison_baseline": "versions/2026-12-24-V58",
-  "comparison_label": "V59",
-  "changed_in_version": 1,
+  "comparison_baseline": "versions/2026-12-24-V59",
+  "comparison_label": "V60",
+  "changed_in_version": 11,
   "counts": {
-    "confirmed": 420,
-    "unconfirmed": 44,
+    "confirmed": 431,
+    "unconfirmed": 33,
     "note": 7
   },
   "layers": {
@@ -158,9 +158,10 @@
     "first": "2027-01-25",
     "last": "2027-02-17",
     "time": "18:45-21:45",
-    "status": "unconfirmed",
+    "status": "confirmed",
     "course_code": "pending",
-    "room": "pending"
+    "room": "pending",
+    "confirmed_on": "2026-12-24"
   },
   "hk280hg_ss_feb2027_revision": {
     "group": "g47",
@@ -173,9 +174,10 @@
       "2027-03-17",
       "2027-03-24"
     ],
-    "status": "unconfirmed",
+    "status": "confirmed",
     "exam_time": "11:00-12:00",
-    "exam_date_pending": true
+    "exam_date_pending": true,
+    "confirmed_on": "2026-12-24"
   },
   "hk244hg_reexam_jan2027": {
     "group": "g48",
