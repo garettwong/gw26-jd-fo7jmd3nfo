@@ -9,12 +9,12 @@
   "class_spans": 37,
   "first_lesson_markers": 34,
   "first_personal_lesson_markers": 34,
-  "comparison_baseline": "versions/2026-12-24-V59",
-  "comparison_label": "V60",
-  "changed_in_version": 11,
+  "comparison_baseline": "versions/2026-12-24-V60",
+  "comparison_label": "V61",
+  "changed_in_version": 1,
   "counts": {
-    "confirmed": 431,
-    "unconfirmed": 33,
+    "confirmed": 432,
+    "unconfirmed": 32,
     "note": 7
   },
   "layers": {
@@ -186,6 +186,7 @@
     "end": "17:30",
     "duty": "invigilation",
     "venue": "Choi Wan",
-    "status": "accepted_by_garett_pending_organiser"
+    "status": "confirmed",
+    "confirmed_on": "2026-12-24"
   }
 }

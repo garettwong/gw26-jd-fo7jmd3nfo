@@ -6110,8 +6110,8 @@
   {
     "date": "2027-01-08",
     "teacher": "Garett",
-    "status": "unconfirmed",
-    "assignment_status": "accepted_by_garett_pending_organiser",
+    "status": "confirmed",
+    "assignment_status": "confirmed",
     "layer": "mine",
     "category": "erb",
     "category_label": "勵行 / ERB",
@@ -6125,7 +6125,8 @@
     "assessment_type": "reexam",
     "duty_type": "invigilation",
     "salary_excluded": true,
-    "text": "勵行-彩雲 (Garett) / 人工智能創作營銷社交媒體內容技巧證書（兼讀制） / HK244HG / 14:30-17:30 [實務補考監考，已回覆可以，待主辦方確認]",
-    "source": "HK244HG practical re-exam invigilation, 8 Jan 2027, Choi Wan. Availability accepted by tutor. Organiser confirmation pending."
+    "text": "勵行-彩雲 (Garett) / 人工智能創作營銷社交媒體內容技巧證書（兼讀制） / HK244HG / 14:30-17:30 [實務補考監考，已確認]",
+    "source": "Garett confirmed HK244HG practical re-exam invigilation on 24 December 2026. Choi Wan, 8 January 2027, 14:30-17:30. Room pending.",
+    "assignment_confirmation_date": "2026-12-24"
   }
 ]

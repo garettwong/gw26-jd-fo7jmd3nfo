@@ -410,5 +410,21 @@
     "assignment_status": "confirmed",
     "source": "Garett confirmed this 18-hour assignment on 2026-12-24. February intake, distinct from January. Exam date pending.",
     "assignment_confirmation_date": "2026-12-24"
+  },
+  {
+    "group": "g48",
+    "label": "HK244HG · 彩雲補考",
+    "course_code": "HK244HG",
+    "course_name": "HK244HG 彩雲實務補考監考",
+    "provider": "基督教勵行會",
+    "full_course_start": "2027-01-08",
+    "full_course_end": "2027-01-08",
+    "full_course_end_time": "17:30",
+    "assessment_type": "reexam",
+    "duty_type": "invigilation",
+    "assignment_status": "confirmed",
+    "status": "confirmed",
+    "assignment_confirmation_date": "2026-12-24",
+    "full_lesson_entries": 1
   }
 ]

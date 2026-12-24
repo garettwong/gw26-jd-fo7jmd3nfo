@@ -1,4 +1,4 @@
-const BUILD_ID = 'v60-wanchai-sheungshui-confirmed-20261224';
+const BUILD_ID = 'v61-hk244hg-invigilation-confirmed-20261224';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
