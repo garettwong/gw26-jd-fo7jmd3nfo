@@ -77,8 +77,12 @@ window.mountCashflow=function(data){
  pending.textContent='待確認收入（未計未定價課程）：'+cash(data.confirmed_and_unconfirmed.grand_total-data.confirmed.grand_total);work.append(pending);
  const proposals=data.pending_courses||[];
  if(proposals.length){
-  pending.textContent=proposals.length+' 個待確認課程 · 已可估算 '+cash(proposals.reduce((total,r)=>total+(r.amount||0),0))+(proposals.some(r=>r.amount===null)?'，另有 '+proposals.filter(r=>r.amount===null).length+' 個課程金額待定':'');
-  const list=document.createElement('section');list.id='pendingSalaryCourses';list.innerHTML='<h3>Unconfirmed · 待確認課程明細</h3><div class="cf-items">'+proposals.map(r=>'<article class="cf-item"><b>'+esc(r.label)+'</b><p>'+r.lesson_count+' 節 · '+r.hours+' 小時</p><strong class="cf-amount">'+(r.amount===null?'金額待定':cash(r.amount))+'</strong><p>'+ (r.rate===null?'時薪待確認':cash(r.rate)+'/小時（估算）')+'</p><small>'+esc(r.basis)+'</small></article>').join('')+'</div><p class="cf-muted">這是擬任教工作的估算；撞期須先解決，不能視為可同時收取的保證收入。</p>';work.append(list);
+  const duties=proposals.filter(r=>r.duty);
+  if(duties.length){
+   const classes=proposals.filter(r=>!r.duty);
+   pending.textContent=classes.length+' 個待確認課程 '+cash(sum(classes))+' ＋ '+duties.length+' 項監考 '+cash(sum(duties))+'，合共 '+cash(sum(proposals));
+  }else pending.textContent=proposals.length+' 個待確認課程 · 已可估算 '+cash(proposals.reduce((total,r)=>total+(r.amount||0),0))+(proposals.some(r=>r.amount===null)?'，另有 '+proposals.filter(r=>r.amount===null).length+' 個課程金額待定':'');
+  const list=document.createElement('section');list.id='pendingSalaryCourses';list.innerHTML='<h3>Unconfirmed · 待確認工作明細</h3><div class="cf-items">'+proposals.map(r=>'<article class="cf-item"><b>'+esc(r.label)+'</b>'+(r.duty?'<p>'+esc(r.dates[0])+' · '+esc(r.time)+'</p>':'')+'<p>'+r.lesson_count+' '+esc(r.unit||'節')+' · '+r.hours+' 小時</p><strong class="cf-amount">'+(r.amount===null?'金額待定':cash(r.amount))+'</strong><p>'+ (r.rate===null?'時薪待確認':cash(r.rate)+(r.rate_confirmed?'/小時（已確認）':'/小時（估算）'))+'</p><small>'+esc(r.basis)+'</small></article>').join('')+'</div><p class="cf-muted">這是擬任教工作的估算；撞期須先解決，不能視為可同時收取的保證收入。</p>';work.append(list);
  }
  const confirmedCourses=data.confirmed_courses||[];
  if(confirmedCourses.length){
@@ -97,6 +101,9 @@ window.mountCashflow=function(data){
  function card(r){
   if(r.balance)return balanceCard(r);
   if(r.credit)return creditCard(r);
+  if(r.provisional&&r.duty){
+   return '<article class="cf-item cf-provisional" data-group="'+esc(r.group)+'"><header><b>'+esc(r.label)+'</b><strong class="cf-amount">'+cash(r.amount)+'</strong></header><span class="cf-badge">預計收入 · 尚未交單</span><p>'+esc(r.dates[0])+' · '+esc(r.time)+'</p><p>'+esc(r.hours)+' 小時 × '+cash(r.rate)+'/小時</p><p class="cf-muted">'+esc(r.basis)+'</p></article>';
+  }
   if(r.provisional){
    return '<article class="cf-item cf-provisional" data-group="'+esc(r.group)+'"><header><b>'+esc(r.label)+'</b><strong class="cf-amount">'+cash(r.amount)+'</strong></header><span class="cf-badge">已計入預計收入 · 任教及時薪待確認</span><p>個別估算 '+cash(r.gross_amount)+' − 撞堂扣除 '+cash(r.overlap_deduction)+' ＝ '+cash(r.amount)+'</p><p class="cf-muted">'+esc(r.basis)+'</p><p class="cf-muted">尚未交單或收款；不代表已確認收入。</p></article>';
   }
@@ -377,7 +384,7 @@ function salary(){
  function paymentRow(r,short=false){
   if(r.balance)return btn('balance='+view().buckets.findIndex(b=>b.items[0]===r.items[0]),'<span class="payIcon waiting">'+ic('receipt',18)+'</span><span class="rowbody"><b>'+safe(r.kind)+' · 班別待核對</b><small>'+(r.equal?r.items.length+' 張發票，已收 '+r.txns.length+' 筆':'已扣除收款')+'</small></span><strong>'+cash(r.amount)+'</strong>'+ic('forward',16),'payRow row');
   if(r.credit)return btn('receipt','<span class="payIcon paid">'+ic('check',18)+'</span><span class="rowbody"><b>Calvin · 已收款</b><small>'+date(r.received_on)+' · 發票待核對</small></span><strong>'+cash(r.amount)+'</strong>'+ic('forward',16),'payRow row');
-  const dt=extra?.candidates.includes(r.group)?'Possible match':r.kind==='Private'&&r.submitted_on&&!r.received?'Submitted '+date(r.submitted_on):r.received?(r.received_date_precision==='approximate'?'Around ':'')+date(r.received_on):r.expected_payment_date?'Est. '+date(r.expected_payment_date):'Date pending';
+  const dt=r.duty?date(r.dates[0])+' · Not submitted':extra?.candidates.includes(r.group)?'Possible match':r.kind==='Private'&&r.submitted_on&&!r.received?'Submitted '+date(r.submitted_on):r.received?(r.received_date_precision==='approximate'?'Around ':'')+date(r.received_on):r.expected_payment_date?'Est. '+date(r.expected_payment_date):'Date pending';
   return btn('payment='+all.indexOf(r),'<span class="payIcon '+stage(r)+'">'+ic(stage(r)==='paid'?'check':stage(r)==='waiting'?'receipt':'clock',18)+'</span><span class="rowbody"><b>'+label(r)+'</b><small>'+dt+'</small></span>'+(!short?tag(r):'')+'<strong>'+cash(r.amount)+'</strong>'+ic('forward',16),'payRow row')
  }
  function details(r){
@@ -385,7 +392,7 @@ function salary(){
   const timing=typeof calvinPaymentTiming==='function'?calvinPaymentTiming(r):null;
   show(safe(r.label),'<div class="paySum">'+tag(r)+'<strong>'+cash(r.amount)+'</strong></div><p>'+safe(r.course_name||r.label)+'</p>'+
    (pending?btn('receipt',ic('info')+'Possible match · Pending allocation','notice'):'')+
-   (r.hours!=null?line('Hours',safe(r.hours)+' h'):'')+(r.rate?line('Hourly rate',cash(r.rate)):'')+
+   (r.duty?line('Duty',date(r.dates[0])+' · '+safe(r.time)):'')+(r.hours!=null?line('Hours',safe(r.hours)+' h'):'')+(r.rate?line('Hourly rate',cash(r.rate)):'')+
    (r.class_start?line('Class period',date(r.class_start)+' – '+date(r.class_end)):r.service_period?line('Period',safe(r.service_period)):'')+
    (r.invoice_submit_from?line('Eligible from',date(r.invoice_submit_from)):'')+
    (r.invoice_prepared_on?line('Prepared',date(r.invoice_prepared_on)):'')+
@@ -424,7 +431,7 @@ function salary(){
  }
  function monthly(){
   const d=chartRows(),pending=report.pending_courses||[];
-  return '<section class="panel book"><div class="searchbar">'+segments('inc',[['no','Confirmed'],['yes','Include unconfirmed']],inclusive?'yes':'no')+'<b>'+cash(d.grand_total)+'</b></div><small>'+d.counted_events+' source entries · '+pending.length+' pending courses</small>'+chart()+
+  return '<section class="panel book"><div class="searchbar">'+segments('inc',[['no','Confirmed'],['yes','Include unconfirmed']],inclusive?'yes':'no')+'<b>'+cash(d.grand_total)+'</b></div><small>'+d.counted_events+' source entries · '+pending.filter(r=>!r.duty).length+' pending courses'+(pending.some(r=>r.duty)?' · Invigilation × '+pending.filter(r=>r.duty).length:'')+'</small>'+chart()+
   '<div class="payTable"><div><b>Month</b><span>Regular</span><span>DGS</span><span>Extra</span><strong>Total</strong></div>'+d.months.map((r,i)=>btn('monthInfo='+i,'<b>'+safe(r.month)+'</b><span>'+cash(r.regular_pay)+'<small>'+r.regular_hours+' h</small></span><span>'+cash(r.dgs_pay)+'<small>'+r.dgs_hours+' h</small></span><span>'+cash(r.additional_work_pay||0)+'</span><strong>'+cash(r.total)+'</strong>')).join('')+'</div></section>'
  }
  function rates(){
