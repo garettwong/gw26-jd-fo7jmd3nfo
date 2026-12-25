@@ -123,7 +123,7 @@ window.mountCashflow=function(data){
   const row=(a,b,n='')=>'<tr><th scope="row">'+esc(a)+'</th><td>'+esc(b)+(n?'<small>'+esc(n)+'</small>':'')+'</td></tr>';
   const timing=calvinPaymentTiming(r);
   const badge=r.received?'已收到':submitted?'已交單，等收款':prepared?'發票已備妥，待提交 Calvin':'未完班／未交單';
-  return '<article class="cf-item '+(r.received?'cf-paid':'')+'" data-group="'+esc(r.group||r.label)+'"><header><b>'+esc(r.label)+'</b><strong class="cf-amount">'+cash(r.amount)+'</strong></header><p class="cf-course-name">'+(r.kind==='Private'&&r.hours?esc(r.hours)+' 小時 × '+cash(r.rate):esc(r.course_name||r.label))+'</p><span class="cf-badge">'+badge+'</span><table class="cf-dates"><tbody>'+row('1. 課程完結日期',end)+row('2. 發票提交日期',sent)+row('3. 預計收款日期',expected,estimate)+row('4. 實際收款日期',actual)+(timing?row('5. Calvin 付款所需時間',timing.text,timing.note):'')+'</tbody></table></article>';
+  return '<article class="cf-item '+(r.received?'cf-paid':'')+'" data-group="'+esc(r.group||r.label)+'"><header><b>'+esc(r.label)+'</b><strong class="cf-amount">'+cash(r.amount)+'</strong></header><p class="cf-course-name">'+(r.kind==='Private'&&r.hours?esc(r.hours)+' 小時 × '+cash(r.rate):esc(r.course_name||r.label))+'</p><span class="cf-badge">'+badge+'</span><table class="cf-dates"><tbody>'+row(r.fixed_fee?'1. 服務日期':'1. 課程完結日期',end)+row('2. 發票提交日期',sent)+row('3. 預計收款日期',expected,estimate)+row('4. 實際收款日期',actual)+(timing?row('5. Calvin 付款所需時間',timing.text,timing.note):'')+'</tbody></table></article>';
  }
  function cardWithExtras(r){
   const html=card(r);if(!r.additional_work?.length)return html;
@@ -405,7 +405,7 @@ function salary(){
  }
  function monthInfo(n){
   const r=chartRows().months[n];
-  show(safe(r.month),'<div class="paySum"><span>Teaching income</span><strong>'+cash(r.total)+'</strong></div>'+line('Regular · '+r.regular_hours+' h',cash(r.regular_pay))+line('DGS · '+r.dgs_hours+' h',cash(r.dgs_pay))+(r.additional_work_pay?line('Additional work · '+r.additional_work_hours+' h',cash(r.additional_work_pay)):'')+'<p class="muted">按任教月份及薪酬紀錄計算。實際收款日期和時間表所列時數可能不同。</p>',inclusive?'Including unconfirmed':'Confirmed earnings')
+  show(safe(r.month),'<div class="paySum"><span>'+(r.fixed_fee_pay?'Earnings':'Teaching income')+'</span><strong>'+cash(r.total)+'</strong></div>'+line('Regular · '+r.regular_hours+' h',cash(r.regular_pay))+line('DGS · '+r.dgs_hours+' h',cash(r.dgs_pay))+(r.additional_work_hours?line('Additional work · '+r.additional_work_hours+' h',cash(r.additional_work_pay-(r.fixed_fee_pay||0))):'')+(r.fixed_fee_pay?line('Fixed service fee',cash(r.fixed_fee_pay)):'')+'<p class="muted">按任教月份及薪酬紀錄計算。實際收款日期和時間表所列時數可能不同。</p>',inclusive?'Including unconfirmed':'Confirmed earnings')
  }
  function chart(){
   const list=chartRows().months,max=Math.max(...list.map(r=>r.total),1);
